@@ -85,10 +85,10 @@ pub fn main() {}
 
 // Commands: Modify w/ Provided Resource \\
 
-    #[derive(Resource,Component)]
+    #[derive(Resource)]
     struct MultiEntities(Vec<Entity>);
 
-    #[derive(Resource,Component)]
+    #[derive(Resource)]
     struct AnEntity(Entity);
 
     impl AnEntity {

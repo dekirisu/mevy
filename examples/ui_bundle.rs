@@ -17,7 +17,7 @@ fn startup(mut cmd:Commands){
     )))
     .with_children(|p|{
         p.spawn(neat_box())
-        .observe(|trigger:On<Pointer<Click>>,mut query:Query<(&mut Node,&mut BoxShadow)>|{
+        .observe(|trigger:On<PointerClick>,mut query:Query<(&mut Node,&mut BoxShadow)>|{
             let (mut node,mut box_shadow) = query.get_mut(trigger.observer()).unwrap();
             bigger_border_h(&mut node, &mut box_shadow);
         });

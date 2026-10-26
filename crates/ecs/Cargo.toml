@@ -1,6 +1,6 @@
 [package]
 name = "mevy_ecs"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2024"
 
 authors = ["Dekirisu <dekirisu@gmail.com>"]
@@ -27,3 +27,4 @@ experimental = ["mevy_ecs_syntax/experimental"]
 "0.16-rc" = ["mevy_ecs_syntax/0.16-rc"]
 "0.17" = ["mevy_ecs_syntax/0.17"]
 "0.18" = ["mevy_ecs_syntax/0.18"]
+"0.20" = ["mevy_ecs_syntax/0.20"]

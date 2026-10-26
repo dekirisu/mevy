@@ -83,10 +83,11 @@ use deki::core::*;
             | Self::World {entry:_,entity} 
             => entity.clone(),
             Self::ChildBuilder{entry} => Some({
-                #[cfg(any(feature="0.16",feature="0.17"))]
+                #[cfg(any(feature="0.16",feature="0.17",feature="0.20"))]
                 qt!{#entry.target_entity()}
                 #[cfg(feature="0.15")]
                 qt!{#entry.parent_entity()}
+                #[cfg(not(feature="0.20"))]
                 #[cfg(not(feature="0.17"))]
                 #[cfg(not(feature="0.16"))]
                 #[cfg(not(feature="0.15"))]
@@ -114,10 +115,11 @@ use deki::core::*;
             Self::EntityWorldMut { entry }
             => qt!{unsafe{#entry.world_mut()}},
             Self::ChildBuilder{entry} => {
-                #[cfg(any(feature="0.16",feature="0.17"))]
+                #[cfg(any(feature="0.16",feature="0.17",feature="0.20"))]
                 qt!{#entry.commands_mut()}
                 #[cfg(feature="0.15")]
                 qt!{#entry}
+                #[cfg(not(feature="0.20"))]
                 #[cfg(not(feature="0.17"))]
                 #[cfg(not(feature="0.16"))]
                 #[cfg(not(feature="0.15"))]
@@ -132,10 +134,11 @@ use deki::core::*;
             Self::EntityWorldMut { entry }
             => qt!{let world = unsafe{#entry.world_mut()};},
             Self::ChildBuilder { entry } => {
-                #[cfg(any(feature="0.16",feature="0.17"))]
+                #[cfg(any(feature="0.16",feature="0.17",feature="0.20"))]
                 qt!{let mut world = #entry.commands_mut();}
                 #[cfg(feature="0.15")]
                 qt!{}
+                #[cfg(not(feature="0.20"))]
                 #[cfg(not(feature="0.17"))]
                 #[cfg(not(feature="0.16"))]
                 #[cfg(not(feature="0.15"))]
@@ -150,10 +153,11 @@ use deki::core::*;
             | Self::EntityWorldMut { entry:_ } 
             => qt!{world},
             Self::ChildBuilder { entry:_ } => {
-                #[cfg(any(feature="0.16",feature="0.17"))]
+                #[cfg(any(feature="0.16",feature="0.17",feature="0.20"))]
                 qt!{world}
                 #[cfg(feature="0.15")]
                 {self.get_entry()}
+                #[cfg(not(feature="0.20"))]
                 #[cfg(not(feature="0.17"))]
                 #[cfg(not(feature="0.16"))]
                 #[cfg(not(feature="0.15"))]
@@ -181,10 +185,11 @@ use deki::core::*;
             Self::ChildBuilder{entry:_} => {
                 #[allow(unused_variables)]
                 let world = self.use_entry();
-                #[cfg(any(feature="0.16",feature="0.17"))]
+                #[cfg(any(feature="0.16",feature="0.17",feature="0.20"))]
                 qt!{#world.queue(move|world:&mut World|{#inner});}
                 #[cfg(feature="0.15")]
                 qt!{#world.enqueue_command(move|world:&mut World|{#inner});}
+                #[cfg(not(feature="0.20"))]
                 #[cfg(not(feature="0.17"))]
                 #[cfg(not(feature="0.16"))]
                 #[cfg(not(feature="0.15"))]
@@ -469,7 +474,7 @@ use deki::core::*;
         let name_tmp = name.to_string().ident();
  
         if let Some(parent) = ancestors.last() {
-            #[cfg(any(feature="0.16",feature="0.17"))]
+            #[cfg(any(feature="0.16",feature="0.17",feature="0.20"))]
             parenting.extend(qt!{
                 #world_token.#entity_mut(#name_tmp).insert(ChildOf(#parent));
             });
@@ -477,6 +482,7 @@ use deki::core::*;
             parenting.extend(qt!{
                 #world_token.#entity_mut(#name_tmp).set_parent(#parent);
             });
+            #[cfg(not(feature="0.20"))]
             #[cfg(not(feature="0.17"))]
             #[cfg(not(feature="0.16"))]
             #[cfg(not(feature="0.15"))]
@@ -605,20 +611,21 @@ use deki::core::*;
                             let trigger = "trigger".ident_span(span_entity);
                             let let_event = "event".ident_span(span_entity);
                             
-                            #[cfg(feature="0.17")]
+                            #[cfg(any(feature="0.17",feature="0.20"))]
                             let trigger_entity = qt!{trigger.event_target()};
                             #[cfg(feature="0.16")]
                             let trigger_entity = qt!{trigger.target()};
                             #[cfg(feature="0.15")]
                             let trigger_entity = qt!{trigger.entity()};
+                            #[cfg(not(feature="0.20"))]
                             #[cfg(not(feature="0.17"))]
                             #[cfg(not(feature="0.15"))]
                             #[cfg(not(feature="0.16"))]
                             let trigger_entity = compile_error_no_version();
 
-                            #[cfg(feature="0.17")]
+                            #[cfg(any(feature="0.17",feature="0.20"))]
                             let triname = qt!{On};
-                            #[cfg(not(feature="0.17"))]
+                            #[cfg(not(any(feature="0.17",feature="0.20")))]
                             let triname = qt!{Trigger};
 
                              commands.extend(match span_world  { 

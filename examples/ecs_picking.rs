@@ -19,16 +19,16 @@ fn startup(mut world:Commands){
             justify_self: center;
             align_self: center;
         ));
-        > Pointer<Click> {
+        > PointerClick {
             this.despawn(); 
         };
-        > Pointer<Over> {
+        > PointerOver {
             this.insert(ui!((
                 background: red;
                 border_radius: 16px;
             )));
         };
-        > Pointer<Out> {
+        > PointerOut {
             this.insert(ui!((
                 background: gray;
                 border_radius: 8px;

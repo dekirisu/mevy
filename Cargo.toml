@@ -1,6 +1,6 @@
 [package]
 name = "mevy"
-version = "0.4.1"
+version = "0.4.2"
 edition = "2024"
 
 authors = ["Dekirisu <dekirisu@gmail.com>"]
@@ -28,6 +28,7 @@ ui = ["dep:mevy_ui"]
 "0.17" = ["mevy_ecs/0.17","mevy_ui?/0.17"]
 "0.18" = ["mevy_ecs/0.18","mevy_ui?/0.18"]
 "0.19" = ["mevy_ecs/0.18","mevy_ui?/0.19"]
+"0.20" = ["mevy_ecs/0.20","mevy_ui?/0.20"]
 
 [workspace.dependencies.mevy_core]
 path = "crates/core"
@@ -68,7 +69,7 @@ members = [
 ]
 
 [dev-dependencies.bevy]
-version = "0.18.0"
+version = "0.20.0"
 default-features = false
 features = [
     "bevy_window",
@@ -80,4 +81,4 @@ features = [
 
 [dev-dependencies.mevy]
 path = ""
-features = ["0.18"]
+features = ["0.20"]
