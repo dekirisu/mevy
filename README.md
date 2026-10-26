@@ -22,6 +22,9 @@ A **growing** set of **m**acros which add some witchcraft into b**evy**, current
 ## Setup
 Multiple bevy versions are supported and managed by features:
 ```toml
+# bevy 0.20
+mevy = {version="0.4",features=["0.20"]}
+
 # bevy 0.18
 mevy = {version="0.4",features=["0.18"]}
 
